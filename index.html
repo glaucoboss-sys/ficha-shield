@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ficha de solicitação de aplicação - Shield</title>
+
+  <style>
+    :root{
+      --page-grad-1:#eef2ff;
+      --page-grad-2:#f4f6f9;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#6b7280;
+      --shadow:0 8px 20px rgba(15,23,42,0.08);
+
+      --header-blue:#0a2440;
+      --header-blue-2:#071a2e;
+      --gold:#d1b079;
+      --gold-2:#b9955e;
+      --white:#ffffff;
+
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--page-grad-1) 0%,var(--page-grad-2) 100%);
+      color:var(--text);
+      padding:28px 18px;
+    }
+    .container{max-width:980px;margin:0 auto}
+
+    .header{
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      margin-bottom:14px;
+      border:1px solid rgba(255,255,255,0.10);
+      background:linear-gradient(180deg,var(--header-blue) 0%,var(--header-blue-2) 100%);
+      position:relative;
+    }
+    .header::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(900px 280px at 20% 0%, rgba(209,176,121,0.18), transparent 55%),
+        radial-gradient(700px 240px at 90% 10%, rgba(209,176,121,0.12), transparent 60%);
+      pointer-events:none;
+    }
+    .header-inner{position:relative;padding:16px 18px 14px}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    }
+
+    .shield-brand{
+      display:flex;align-items:center;gap:12px;min-height:44px;
+    }
+    .shield-brand img{
+      height:44px;width:auto;object-fit:contain;
+      filter:drop-shadow(0 6px 14px rgba(0,0,0,0.25));
+    }
+
+    /* Fallback Shield premium com escudo SVG */
+    .shield-fallback{
+      display:none;
+      user-select:none;
+      line-height:1;
+      align-items:center;
+      gap:12px;
+    }
+    .shield-fallback .mark{
+      width:38px;height:38px;
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
+      flex:0 0 auto;
+    }
+    .shield-fallback .words{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .shield-fallback .line1{
+      display:flex;align-items:baseline;gap:6px;
+    }
+    .shield-fallback .shield-word{
+      font-weight:900;
+      letter-spacing:0.8px;
+      font-size:20px;
+      color:var(--gold);
+      text-transform:uppercase;
+    }
+    .shield-fallback .bank-word{
+      font-weight:800;
+      letter-spacing:0.6px;
+      font-size:20px;
+      color:var(--white);
+      text-transform:uppercase;
+    }
+    .shield-fallback .tagline{
+      font-size:12px;
+      color:rgba(255,255,255,0.78);
+      letter-spacing:0.2px;
+    }
+
+    .title-wrap{width:100%;margin-top:10px;display:flex;flex-direction:column;gap:10px}
+    h1{margin:0;font-size:20px;letter-spacing:0.2px;color:var(--white)}
+    .gold-line{
+      height:2px;width:100%;max-width:520px;border-radius:999px;opacity:0.9;
+      background:linear-gradient(90deg,transparent 0%,var(--gold) 18%,var(--gold-2) 55%,transparent 100%);
+    }
+
+    .inspecter{display:flex;align-items:center;gap:10px;padding-top:6px}
+    .inspecter img{
+      height:46px;width:auto;object-fit:contain;
+      border-radius:10px;border:1px solid rgba(255,255,255,0.18);
+      background:rgba(255,255,255,0.06);
+      padding:6px 10px;
+    }
+    .inspecter-fallback{
+      display:none;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.18);
+      background:rgba(255,255,255,0.06);
+      line-height:1.1;
+      user-select:none;
+    }
+    .inspecter-fallback .name{
+      color:var(--white);
+      font-weight:900;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      font-size:16px;
+    }
+    .inspecter-fallback .sub{
+      margin-top:4px;
+      color:rgba(255,255,255,0.80);
+      font-weight:600;
+      letter-spacing:0.4px;
+      font-size:11px;
+      text-transform:uppercase;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid rgba(15,23,42,0.10);
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media (max-width:760px){.grid{grid-template-columns:1fr}}
+
+    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input[type="text"], input[type="tel"], input[type="number"]{
+      width:100%;
+      padding:10px 12px;
+      font-size:15px;
+      border-radius:10px;
+      border:1px solid rgba(15,23,42,0.12);
+      background:#fbfdff;
+      color:var(--text);
+      outline:none;
+    }
+    input:focus{
+      border-color:rgba(10,36,64,0.35);
+      box-shadow:0 0 0 3px rgba(10,36,64,0.10);
+    }
+    .note{font-size:12px;margin-top:6px;color:var(--muted)}
+
+    .strong-question{font-weight:800;color:var(--text);margin-bottom:6px}
+    .radio-row{
+      display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;
+      padding:10px 12px;border:1px solid rgba(15,23,42,0.10);
+      border-radius:10px;background:rgba(15,23,42,0.03);
+    }
+    .radio-row label{
+      margin:0;color:rgba(15,23,42,0.90);font-size:14px;
+      display:flex;align-items:center;gap:8px;
+    }
+
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center}
+    button{
+      border:none;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;
+      transition:transform .04s ease;
+    }
+    button:active{transform:translateY(1px)}
+    .primary{
+      background:linear-gradient(180deg,var(--gold),var(--gold-2));
+      color:#1a140a;
+      box-shadow:0 10px 24px rgba(209,176,121,0.20);
+    }
+    .secondary{
+      background:rgba(10,36,64,0.06);
+      color:var(--header-blue);
+      border:1px solid rgba(10,36,64,0.12);
+    }
+    .ghost{
+      background:transparent;color:var(--muted);
+      border:1px dashed rgba(15,23,42,0.22);
+    }
+    .status{color:var(--muted);font-size:13px}
+    .preview{
+      margin-top:12px;padding:12px;border-radius:12px;
+      border:1px dashed rgba(15,23,42,0.20);
+      background:rgba(15,23,42,0.03);
+      font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+      white-space:pre-wrap;
+      display:none;
+    }
+
+    .hidden-fixed{display:none}
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-inner">
+        <div class="topbar">
+          <div class="shield-brand" id="shieldBrand">
+            <img id="shieldLogo" src="Logo Shield Bank.webp" alt="Shield Bank" />
+            <div class="shield-fallback" id="shieldFallback" aria-label="Shield Bank (fallback)">
+              <!-- Escudo SVG dourado -->
+              <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#d1b079"/>
+                    <stop offset="1" stop-color="#b9955e"/>
+                  </linearGradient>
+                </defs>
+                <path d="M32 4c9 6 18 7 26 7v20c0 15-10 25-26 29C16 56 6 46 6 31V11c8 0 17-1 26-7z"
+                      fill="none" stroke="url(#g)" stroke-width="3.2" />
+                <path d="M32 12c6 4 12 4.7 18 4.8v14c0 10-7 17-18 19-11-2-18-9-18-19v-14c6 0 12-.8 18-4.8z"
+                      fill="url(#g)" opacity="0.20"/>
+                <path d="M25 30l5 5 11-12" fill="none" stroke="url(#g)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+
+              <div class="words">
+                <div class="line1">
+                  <span class="shield-word">Shield</span><span class="bank-word">Bank</span>
+                </div>
+                <div class="tagline">Inteligência financeira</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="title-wrap">
+          <h1>Ficha de solicitação de aplicação - Shield</h1>
+          <div class="gold-line"></div>
+
+          <div class="inspecter" id="inspecterWrap">
+            <img id="inspecterLogo" src="Logo Inspecter.png" alt="Inspecter" />
+            <div class="inspecter-fallback" id="inspecterFallback" aria-label="Inspecter (fallback)">
+              <div class="name">Inspecter</div>
+              <div class="sub">Seguros &amp; Investimentos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form id="ficha" class="card" onsubmit="return false;">
+      <!-- Fixos e invisíveis -->
+      <input id="base" class="hidden-fixed" type="text" value="Inspecter" />
+      <input id="estrutura" class="hidden-fixed" type="text" value="W Capital" />
+
+      <div class="grid">
+        <div>
+          <label for="nome">Nome completo</label>
+          <input id="nome" type="text" placeholder="Ex.: João da Silva" required />
+        </div>
+
+        <div>
+          <label for="cpf">CPF</label>
+          <input id="cpf" type="text" placeholder="000.000.000-00" maxlength="14" required />
+        </div>
+
+        <div>
+          <label for="valor">Valor investido (R$) <span style="color:var(--muted)">(mín. R$ 500,00)</span></label>
+          <input id="valor" type="text" placeholder="R$ 0,00" inputmode="numeric" required />
+          <div class="note">Digite apenas números; será formatado automaticamente.</div>
+        </div>
+
+        <div>
+          <label for="rent">Rentabilidade (%) <span style="color:var(--muted)">(máx. 2,50%)</span></label>
+          <input id="rent" type="number" step="0.01" min="0" max="2.5" placeholder="Ex.: 0.50" />
+          <div class="note">Não é permitido acima de 2,50%.</div>
+        </div>
+
+        <div style="grid-column:1 / -1;">
+          <div class="strong-question">Reaplicar ou resgatar dividendos?</div>
+          <div class="radio-row">
+            <label><input type="radio" name="dividendo" value="Reaplicar - Juros Compostos" checked /> Reaplicar - Juros Compostos</label>
+            <label><input type="radio" name="dividendo" value="Resgatar - Dividendos no saldo" /> Resgatar - Dividendos no saldo</label>
+          </div>
+        </div>
+
+        <div>
+          <label for="rep">Representante</label>
+          <input id="rep" type="text" placeholder="Nome do assessor/representante" required />
+        </div>
+
+        <div>
+          <label for="whatsPhone">Número WhatsApp de envio</label>
+          <input id="whatsPhone" type="tel" value="5521993462572" required />
+          <div class="note">Formato: 55DDDNUMERO (ex.: 5521993462572).</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnEnviar" class="primary" type="button">Gerar ficha e enviar</button>
+        <button id="btnCopiar" class="secondary" type="button">Copiar mensagem</button>
+        <button id="btnLimpar" class="ghost" type="button">Limpar ficha</button>
+        <div id="status" class="status"></div>
+      </div>
+
+      <div id="preview" class="preview" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <script>
+    const el = id => document.getElementById(id);
+
+    // Fallback de logo
+    function enableFallback(imgId, fallbackId){
+      const img = el(imgId);
+      const fallback = el(fallbackId);
+      if(!img || !fallback) return;
+
+      img.addEventListener('error', () => {
+        img.style.display = 'none';
+        // fallback do Shield usa flex; do Inspecter usa block
+        fallback.style.display = (fallbackId === 'shieldFallback') ? 'flex' : 'block';
+      });
+
+      img.addEventListener('load', () => {
+        fallback.style.display = 'none';
+        img.style.display = 'block';
+      });
+    }
+    enableFallback('shieldLogo', 'shieldFallback');
+    enableFallback('inspecterLogo', 'inspecterFallback');
+
+    function formatCPF(v){
+      const digits = v.replace(/\D/g,'').slice(0,11);
+      return digits
+        .replace(/(\d{3})(\d)/,'$1.$2')
+        .replace(/(\d{3})(\d)/,'$1.$2')
+        .replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+    }
+
+    /* ✅ Validação oficial de CPF (dígitos verificadores) */
+    function isValidCPF(cpfDigits){
+      if(!cpfDigits || cpfDigits.length !== 11) return false;
+      if(/^(\d)\1{10}$/.test(cpfDigits)) return false;
+
+      let sum = 0;
+      for(let i = 0; i < 9; i++){
+        sum += Number(cpfDigits[i]) * (10 - i);
+      }
+      let d1 = (sum * 10) % 11;
+      if(d1 === 10) d1 = 0;
+      if(d1 !== Number(cpfDigits[9])) return false;
+
+      sum = 0;
+      for(let i = 0; i < 10; i++){
+        sum += Number(cpfDigits[i]) * (11 - i);
+      }
+      let d2 = (sum * 10) % 11;
+      if(d2 === 10) d2 = 0;
+      if(d2 !== Number(cpfDigits[10])) return false;
+
+      return true;
+    }
+
+    function formatBRLInput(raw){
+      const digits = raw.replace(/\D/g,'');
+      if(!digits) return '';
+      const n = parseInt(digits,10);
+      const cents = (n % 100).toString().padStart(2,'0');
+      const reais = Math.floor(n/100).toString();
+      const reaisFmt = reais.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      return 'R$ ' + reaisFmt + ',' + cents;
+    }
+
+    function parseBRL(str){
+      if(!str) return 0;
+      const only = str.replace(/\./g,'').replace(/,/g,'.').replace(/[^\d.-]/g,'');
+      return parseFloat(only) || 0;
+    }
+
+    function cleanPhone(v){
+      return (v||'').replace(/\D/g,'');
+    }
+
+    function coletarValores(){
+      const nome = el('nome').value.trim();
+      const cpfFmt = el('cpf').value.trim();
+      const cpfDigits = cpfFmt.replace(/\D/g,'');
+
+      const valorFmt = el('valor').value.trim();
+      const valorNum = parseBRL(valorFmt);
+
+      const rentRaw = el('rent').value;
+      const rent = rentRaw === '' ? '' : Number(rentRaw).toFixed(2);
+
+      const dividendo = document.querySelector('input[name="dividendo"]:checked').value;
+      const rep = el('rep').value.trim();
+
+      const base = el('base').value.trim() || 'Inspecter';
+      const estrutura = el('estrutura').value.trim() || 'W Capital';
+
+      const phoneClean = cleanPhone(el('whatsPhone').value.trim());
+
+      return { nome, cpfFmt, cpfDigits, valorFmt, valorNum, rent, dividendo, rep, base, estrutura, phoneClean };
+    }
+
+    // sem aspas nos valores
+    function gerarMensagem(vals){
+      return (
+`Thais Nascimento:
+Resumo Shield
+
+Nome completo: ${vals.nome}
+
+CPF: ${vals.cpfFmt}
+
+Valor investido: ${vals.valorFmt}
+
+Rentabilidade: ${vals.rent !== '' ? (vals.rent + ' %') : ''}
+
+Representante: ${vals.rep}
+
+Base: ${vals.base}
+
+Estrutura ${vals.estrutura}
+
+Vai reaplicar ou resgatar dividendos? ${vals.dividendo}`
+      );
+    }
+
+    function validar(){
+      const vals = coletarValores();
+
+      if(!vals.nome){ alert('Preencha o Nome completo.'); return null; }
+
+      /* ✅ CPF real */
+      if(!isValidCPF(vals.cpfDigits)){
+        alert('CPF inválido. Verifique e tente novamente.');
+        return null;
+      }
+
+      if(!vals.valorFmt){ alert('Preencha o Valor investido.'); return null; }
+      if(vals.valorNum < 500){
+        alert('Valor investido mínimo é R$ 500,00.');
+        return null;
+      }
+      if(vals.rent !== ''){
+        const r = Number(vals.rent);
+        if(isNaN(r) || r < 0){
+          alert('Rentabilidade inválida.');
+          return null;
+        }
+        if(r > 2.5){
+          alert('Rentabilidade máxima permitida é 2,50%.');
+          el('rent').value = '2.50';
+          return null;
+        }
+      }
+      if(!vals.rep){ alert('Preencha o campo Representante.'); return null; }
+      if(!vals.phoneClean || vals.phoneClean.length < 10){
+        alert('Número WhatsApp de envio inválido. Use formato 55DDDNUMERO (ex.: 5521993462572).');
+        return null;
+      }
+      return vals;
+    }
+
+    function abrirWhatsApp(phoneClean, message){
+      const encoded = encodeURIComponent(message);
+      const url = 'https://wa.me/' + phoneClean + '?text=' + encoded;
+      window.open(url, '_blank');
+    }
+
+    async function copiarTexto(text){
+      const status = el('status');
+      try{
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Mensagem copiada.';
+        setTimeout(()=> status.textContent = '', 2500);
+      }catch(e){
+        status.textContent = 'Não foi possível copiar (permissão do navegador).';
+        setTimeout(()=> status.textContent = '', 3500);
+      }
+    }
+
+    function updatePreview(){
+      const vals = coletarValores();
+      const prev = el('preview');
+      prev.style.display = 'block';
+      prev.textContent = gerarMensagem(vals);
+    }
+
+    function limparFicha(){
+      el('nome').value = '';
+      el('cpf').value = '';
+      el('valor').value = '';
+      el('rent').value = '';
+      el('rep').value = '';
+      el('whatsPhone').value = '5521993462572';
+      document.querySelector('input[name="dividendo"][value="Reaplicar - Juros Compostos"]').checked = true;
+
+      el('status').textContent = 'Ficha limpa.';
+      setTimeout(()=> el('status').textContent = '', 2000);
+
+      updatePreview();
+    }
+
+    (function init(){
+      const cpfInput = el('cpf');
+      const valorInput = el('valor');
+      const rentInput = el('rent');
+
+      cpfInput.addEventListener('input', (e) => {
+        e.target.value = formatCPF(e.target.value);
+        updatePreview();
+      });
+
+      valorInput.addEventListener('input', (e) => {
+        e.target.value = formatBRLInput(e.target.value);
+        updatePreview();
+      });
+
+      rentInput.addEventListener('input', (e) => {
+        const v = e.target.value;
+        if(v === '') { updatePreview(); return; }
+        const n = Number(v);
+        if(!isNaN(n) && n > 2.5){
+          e.target.value = '2.50';
+        }
+        updatePreview();
+      });
+
+      document.querySelectorAll('#ficha input').forEach(inp=>{
+        inp.addEventListener('input', updatePreview);
+      });
+
+      el('btnCopiar').addEventListener('click', ()=>{
+        const vals = validar();
+        if(!vals) return;
+        copiarTexto(gerarMensagem(vals));
+      });
+
+      el('btnEnviar').addEventListener('click', ()=>{
+        const vals = validar();
+        if(!vals) return;
+        abrirWhatsApp(vals.phoneClean, gerarMensagem(vals));
+        const status = el('status');
+        status.textContent = 'WhatsApp aberto com a mensagem.';
+        setTimeout(()=> status.textContent = '', 3500);
+      });
+
+      el('btnLimpar').addEventListener('click', limparFicha);
+
+      updatePreview();
+    })();
+  </script>
+</body>
+</html>
